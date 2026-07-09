@@ -1,0 +1,69 @@
+{% extends 'gestion/base.html' %}
+{% block titre %}Tableau de bord{% endblock %}
+{% block contenu %}
+<div class="entete-page">
+    <h1>Tableau de bord</h1>
+</div>
+
+<div class="grille-stats">
+    <div class="carte-stat">
+        <div class="valeur" data-compte="{{ total_eleves }}">0</div>
+        <div class="label">Élèves inscrits</div>
+    </div>
+    <div class="carte-stat">
+        <div class="valeur" data-compte="{{ total_classes }}">0</div>
+        <div class="label">Classes</div>
+    </div>
+    <div class="carte-stat">
+        <div class="valeur" data-compte="{{ notes_recentes|length }}">0</div>
+        <div class="label">Notes récentes</div>
+    </div>
+</div>
+
+<div class="carte">
+    <h2>Effectifs et moyennes par classe</h2>
+    <table>
+        <thead>
+            <tr><th>Classe</th><th>Effectif</th><th>Moyenne de classe</th></tr>
+        </thead>
+        <tbody>
+            {% for classe in classes %}
+            <tr>
+                <td>{{ classe.nom }}</td>
+                <td>{{ classe.nb_eleves }}</td>
+                <td>
+                    {% if classe.moyenne_classe %}
+                        {{ classe.moyenne_classe }}/20
+                    {% else %}
+                        <span class="badge">—</span>
+                    {% endif %}
+                </td>
+            </tr>
+            {% empty %}
+            <tr><td colspan="3">Aucune classe créée pour le moment.</td></tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+
+<div class="carte">
+    <h2>Notes saisies récemment</h2>
+    <table>
+        <thead>
+            <tr><th>Élève</th><th>Matière</th><th>Note</th><th>Date</th></tr>
+        </thead>
+        <tbody>
+            {% for note in notes_recentes %}
+            <tr>
+                <td>{{ note.eleve }}</td>
+                <td>{{ note.matiere.nom }}</td>
+                <td>{{ note.valeur }}/20</td>
+                <td>{{ note.date_evaluation }}</td>
+            </tr>
+            {% empty %}
+            <tr><td colspan="4">Aucune note saisie pour le moment.</td></tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}

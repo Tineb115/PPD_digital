@@ -1,0 +1,31 @@
+{% extends 'gestion/base.html' %}
+{% block titre %}{{ eleve }}{% endblock %}
+{% block contenu %}
+<div class="entete-page">
+    <h1>{{ eleve.nom }} {{ eleve.prenom }}</h1>
+    <a href="{% url 'bulletin_eleve' eleve.pk %}" class="bouton">Voir le bulletin</a>
+</div>
+
+<div class="carte">
+    <h2>Informations</h2>
+    <p><strong>Matricule :</strong> {{ eleve.matricule }}</p>
+    <p><strong>Classe :</strong> {{ eleve.classe|default:"Non assignée" }}</p>
+    <p><strong>Date de naissance :</strong> {{ eleve.date_naissance|default:"—" }}</p>
+    <p><strong>Moyenne générale :</strong> {% if eleve.moyenne_generale %}{{ eleve.moyenne_generale }}/20{% else %}—{% endif %}</p>
+    <p><strong>Rang dans la classe :</strong> {% if eleve.rang_classe %}{{ eleve.rang_classe }}{% else %}—{% endif %}</p>
+</div>
+
+<div class="carte">
+    <h2>Notes</h2>
+    <table>
+        <thead><tr><th>Matière</th><th>Note</th><th>Date</th></tr></thead>
+        <tbody>
+            {% for note in notes %}
+            <tr><td>{{ note.matiere.nom }}</td><td>{{ note.valeur }}/20</td><td>{{ note.date_evaluation }}</td></tr>
+            {% empty %}
+            <tr><td colspan="3">Aucune note enregistrée.</td></tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}

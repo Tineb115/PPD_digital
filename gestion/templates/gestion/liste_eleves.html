@@ -1,0 +1,40 @@
+{% extends 'gestion/base.html' %}
+{% block titre %}Élèves{% endblock %}
+{% block contenu %}
+<div class="entete-page">
+    <h1>Gestion des élèves</h1>
+    <a href="{% url 'creer_eleve' %}" class="bouton">+ Ajouter un élève</a>
+</div>
+
+<div class="carte">
+    <form method="get" style="margin-bottom:16px;">
+        <input class="recherche" type="text" name="q" value="{{ q }}" placeholder="Rechercher par nom, prénom, matricule...">
+    </form>
+    <table>
+        <thead>
+            <tr><th>Matricule</th><th>Nom</th><th>Prénom</th><th>Classe</th><th>Moyenne</th><th>Statut</th><th>Actions</th></tr>
+        </thead>
+        <tbody>
+            {% for eleve in eleves %}
+            <tr>
+                <td>{{ eleve.matricule }}</td>
+                <td>{{ eleve.nom }}</td>
+                <td>{{ eleve.prenom }}</td>
+                <td>{{ eleve.classe|default:"—" }}</td>
+                <td>{% if eleve.moyenne_generale %}{{ eleve.moyenne_generale }}/20{% else %}—{% endif %}</td>
+                <td>
+                    {% if eleve.actif %}<span class="badge vert">Actif</span>{% else %}<span class="badge rouge">Inactif</span>{% endif %}
+                </td>
+                <td>
+                    <a href="{% url 'fiche_eleve' eleve.pk %}">Voir</a> ·
+                    <a href="{% url 'modifier_eleve' eleve.pk %}">Modifier</a> ·
+                    <a href="{% url 'supprimer_eleve' eleve.pk %}">Supprimer</a>
+                </td>
+            </tr>
+            {% empty %}
+            <tr><td colspan="7">Aucun élève trouvé.</td></tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}

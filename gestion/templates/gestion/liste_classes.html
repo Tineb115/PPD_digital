@@ -1,0 +1,29 @@
+{% extends 'gestion/base.html' %}
+{% block titre %}Classes{% endblock %}
+{% block contenu %}
+<div class="entete-page">
+    <h1>Gestion des classes</h1>
+    <a href="{% url 'creer_classe' %}" class="bouton">+ Ajouter une classe</a>
+</div>
+<div class="carte">
+    <table>
+        <thead><tr><th>Nom</th><th>Niveau</th><th>Effectif</th><th>Moyenne</th><th>Actions</th></tr></thead>
+        <tbody>
+            {% for classe in classes %}
+            <tr>
+                <td>{{ classe.nom }}</td>
+                <td>{{ classe.niveau|default:"—" }}</td>
+                <td>{{ classe.nb_eleves }}</td>
+                <td>{% if classe.moyenne_classe %}{{ classe.moyenne_classe }}/20{% else %}—{% endif %}</td>
+                <td>
+                    <a href="{% url 'modifier_classe' classe.pk %}">Modifier</a> ·
+                    <a href="{% url 'supprimer_classe' classe.pk %}">Supprimer</a>
+                </td>
+            </tr>
+            {% empty %}
+            <tr><td colspan="5">Aucune classe créée.</td></tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}

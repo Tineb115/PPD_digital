@@ -1,0 +1,54 @@
+{% extends 'gestion/base.html' %}
+{% block titre %}Tableau de bord — Surveillant{% endblock %}
+{% block contenu %}
+<div class="entete-page">
+    <h1>Bonjour, {{ user.get_full_name|default:user.username }}</h1>
+</div>
+
+<div class="grille-stats">
+    <div class="carte-stat">
+        <div class="valeur" data-compte="{{ total_eleves }}">0</div>
+        <div class="label">Élèves suivis</div>
+    </div>
+    <div class="carte-stat">
+        <div class="valeur" data-compte="{{ total_classes }}">0</div>
+        <div class="label">Classes</div>
+    </div>
+    <div class="carte-stat">
+        <div class="valeur" data-compte="{{ notes_recentes|length }}">0</div>
+        <div class="label">Notes récentes</div>
+    </div>
+</div>
+
+<div class="carte">
+    <h2>Moyennes par classe</h2>
+    <table>
+        <thead><tr><th>Classe</th><th>Effectif</th><th>Moyenne</th></tr></thead>
+        <tbody>
+            {% for classe in classes %}
+            <tr>
+                <td>{{ classe.nom }}</td>
+                <td>{{ classe.nb_eleves }}</td>
+                <td>{% if classe.moyenne_classe %}{{ classe.moyenne_classe }}/20{% else %}—{% endif %}</td>
+            </tr>
+            {% empty %}
+            <tr><td colspan="3">Aucune classe créée.</td></tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+
+<div class="carte">
+    <h2>Présences &amp; discipline <span class="badge or">Module à venir</span></h2>
+    <p style="color:var(--texte-faible); font-size:0.88rem;">
+        Le suivi des présences, absences, retards et sanctions disciplinaires
+        sera disponible dans une prochaine version de PPD Digital.
+    </p>
+</div>
+
+<div class="carte">
+    <h2>Accès rapides</h2>
+    <a href="{% url 'saisir_note' %}" class="bouton">+ Saisir des notes</a>
+    <a href="{% url 'liste_eleves' %}" class="bouton secondaire">Voir les élèves</a>
+</div>
+{% endblock %}

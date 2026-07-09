@@ -1,0 +1,45 @@
+{% extends 'gestion/base.html' %}
+{% block titre %}Tableau de bord — Gestionnaire{% endblock %}
+{% block contenu %}
+<div class="entete-page">
+    <h1>Bonjour, {{ user.get_full_name|default:user.username }}</h1>
+</div>
+
+<div class="grille-stats">
+    <div class="carte-stat">
+        <div class="valeur">—</div>
+        <div class="label">Recettes du jour</div>
+    </div>
+    <div class="carte-stat">
+        <div class="valeur">—</div>
+        <div class="label">Recettes du mois</div>
+    </div>
+    <div class="carte-stat">
+        <div class="valeur">—</div>
+        <div class="label">Élèves débiteurs</div>
+    </div>
+</div>
+
+<div class="carte">
+    <h2>Paiements, dépenses &amp; caisse <span class="badge or">Module à venir</span></h2>
+    <p style="color:var(--texte-faible); font-size:0.88rem;">
+        L'enregistrement des paiements, des dépenses et le suivi de la caisse
+        seront disponibles dans une prochaine version de PPD Digital.
+        En attendant, vous pouvez consulter les effectifs par classe ci-dessous.
+    </p>
+</div>
+
+<div class="carte">
+    <h2>Effectifs par classe</h2>
+    <table>
+        <thead><tr><th>Classe</th><th>Effectif</th></tr></thead>
+        <tbody>
+            {% for classe in classes %}
+            <tr><td>{{ classe.nom }}</td><td>{{ classe.nb_eleves }}</td></tr>
+            {% empty %}
+            <tr><td colspan="2">Aucune classe créée.</td></tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}

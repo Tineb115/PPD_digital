@@ -1,0 +1,41 @@
+{% extends 'gestion/base.html' %}
+{% block titre %}Saisie des notes{% endblock %}
+{% block contenu %}
+<div class="entete-page"><h1>{{ titre|default:"Saisie des notes" }}</h1></div>
+
+<div class="carte" style="max-width:500px;">
+    <form method="post">
+        {% csrf_token %}
+        {% for field in form %}
+        <div class="form-groupe">
+            <label for="{{ field.id_for_label }}">{{ field.label }}</label>
+            {{ field }}
+            {% if field.errors %}<div class="erreur-form">{{ field.errors }}</div>{% endif %}
+        </div>
+        {% endfor %}
+        <button type="submit" class="bouton">{% if titre %}Enregistrer les modifications{% else %}Enregistrer la note{% endif %}</button>
+    </form>
+</div>
+
+<div class="carte">
+    <h2>Dernières notes saisies</h2>
+    <table>
+        <thead><tr><th>Élève</th><th>Matière</th><th>Note</th><th>Actions</th></tr></thead>
+        <tbody>
+            {% for note in dernieres_notes %}
+            <tr>
+                <td>{{ note.eleve }}</td>
+                <td>{{ note.matiere.nom }}</td>
+                <td>{{ note.valeur }}/20</td>
+                <td>
+                    <a href="{% url 'modifier_note' note.pk %}">Modifier</a> ·
+                    <a href="{% url 'supprimer_note' note.pk %}">Supprimer</a>
+                </td>
+            </tr>
+            {% empty %}
+            <tr><td colspan="4">Aucune note saisie.</td></tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}

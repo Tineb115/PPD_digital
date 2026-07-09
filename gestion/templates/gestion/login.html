@@ -1,0 +1,31 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Connexion - PPD Digital</title>
+    <link rel="stylesheet" href="{% static 'gestion/style.css' %}">
+</head>
+<body class="page-login">
+    <div class="boite-login">
+        <h1>PPD <span>Digital</span></h1>
+        <div class="sous-titre">École Catholique Père Pierre Desport</div>
+        <form method="post">
+            {% csrf_token %}
+            <div class="form-groupe">
+                <label for="id_username">Identifiant</label>
+                <input type="text" name="username" id="id_username" required autofocus>
+            </div>
+            <div class="form-groupe">
+                <label for="id_password">Mot de passe</label>
+                <input type="password" name="password" id="id_password" required>
+            </div>
+            {% if form.errors %}
+            <div class="erreur-form">Identifiant ou mot de passe incorrect.</div>
+            {% endif %}
+            <button type="submit" class="bouton">Se connecter</button>
+        </form>
+    </div>
+</body>
+</html>

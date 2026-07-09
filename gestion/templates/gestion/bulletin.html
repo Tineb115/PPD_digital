@@ -1,0 +1,44 @@
+{% extends 'gestion/base.html' %}
+{% block titre %}Bulletin - {{ eleve }}{% endblock %}
+{% block contenu %}
+<div class="entete-page no-print">
+    <h1>Bulletin de {{ eleve.nom }} {{ eleve.prenom }}</h1>
+    <button onclick="window.print()" class="bouton">Imprimer / Exporter en PDF</button>
+</div>
+
+<div class="bulletin">
+    <div class="bulletin-entete">
+        <h1>École Catholique Père Pierre Desport</h1>
+        <p>Bulletin de notes</p>
+    </div>
+    <div class="bulletin-info">
+        <div>
+            <strong>Élève :</strong> {{ eleve.nom }} {{ eleve.prenom }}<br>
+            <strong>Matricule :</strong> {{ eleve.matricule }}
+        </div>
+        <div>
+            <strong>Classe :</strong> {{ eleve.classe|default:"—" }}<br>
+            <strong>Rang :</strong> {% if eleve.rang_classe %}{{ eleve.rang_classe }}{% else %}—{% endif %}
+        </div>
+    </div>
+
+    <table>
+        <thead><tr><th>Matière</th><th>Coefficient</th><th>Note / 20</th></tr></thead>
+        <tbody>
+            {% for note in notes %}
+            <tr>
+                <td>{{ note.matiere.nom }}</td>
+                <td>{{ note.matiere.coefficient }}</td>
+                <td>{{ note.valeur }}</td>
+            </tr>
+            {% empty %}
+            <tr><td colspan="3">Aucune note enregistrée pour cet élève.</td></tr>
+            {% endfor %}
+        </tbody>
+    </table>
+
+    <div class="bulletin-moyenne">
+        Moyenne générale : {% if eleve.moyenne_generale %}{{ eleve.moyenne_generale }}/20{% else %}Non calculable{% endif %}
+    </div>
+</div>
+{% endblock %}
